@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM & jQuery Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    #title {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .highlight {
+      color: darkblue;
+    }
+    #imageContainer img {
+      width: 200px;
+      height: 150px;
+      object-fit: cover;
+      border: 2px solid #333;
+    }
+    #dynamicList {
+      margin-top: 10px;
+    }
+    #resultBox {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      min-height: 20px;
+    }
+    #jqSection {
+      margin-top: 30px;
+      border-top: 2px solid #ddd;
+      padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="title" class="highlight">Original Title</h1>
+
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Id iusto similique dolor? Eum, iusto praesentium, corrupti at quas nobis perferendis cupiditate soluta adipisci neque cum placeat, commodi eius ut porro.</p>
+  <p class="highlight">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ipsum nisi ducimus accusamus, recusandae qui amet alias? Distinctio praesentium sequi incidunt excepturi, sed, accusamus, cum rem perspiciatis reiciendis officia voluptas quasi?</p>
+
+  <div id="message">Original message text.</div>
+
+  <div id="imageContainer">
+    <img id="mainImage" src="dom.png" alt="Main image">
+</div>
+
+  <br>
+
+  <!-- Vanilla JS buttons -->
+  <button onclick="changeTextAndColor()">Change Text & Color</button>
+  <button onclick="moveTitle()">Move Title (change position)</button>
+  <button onclick="changeImage()">Change Image Source</button>
+  <button onclick="addTextNode()">Add Text Node</button>
+  <button onclick="deleteLastItem()">Delete Last List Item</button>
+
+  <ul id="dynamicList">
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+
+  <div id="resultBox"></div>
+
+  <!-- jQuery section -->
+  <div id="jqSection">
+    <h2>jQuery Operations</h2>
+
+    <button id="jqButton">Original jQuery Button Text</button>
+    <button id="bgButton">Set Background Image (jQuery)</button>
+
+    <form id="userForm">
+      <label>
+        Name:
+        <input type="text" id="userName" name="userName">
+      </label>
+      <label>
+        Email:
+        <input type="email" id="userEmail" name="userEmail">
+      </label>
+      <button type="submit">Submit Form (jQuery)</button>
+    </form>
+
+    <div id="formOutput"></div>
+
+    <button id="addAttrButton">Add Attribute via jQuery</button>
+  </div>
+
+  <!-- jQuery CDN (you can also use the reference from w3resource link) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script>
+    // ==========================
+    // Vanilla JavaScript & DOM
+    // ==========================
+
+    // getElementById + innerHTML + change CSS (color)
+    function changeTextAndColor() {
+      // Access element by ID
+      const title = document.getElementById('title');
+      title.innerHTML = 'Title changed using getElementById & innerHTML';
+      title.style.color = 'crimson'; // change CSS property
+
+      // getElementsByTagName
+      const paragraphs = document.getElementsByTagName('p');
+      if (paragraphs.length > 0) {
+        paragraphs[0].innerHTML = 'First paragraph changed using getElementsByTagName.';
+      }
+
+      // getElementsByClassName
+      const highlights = document.getElementsByClassName('highlight');
+      for (let i = 0; i < highlights.length; i++) {
+        highlights[i].style.backgroundColor = 'lightyellow';
+      }
+
+      document.getElementById('message').innerHTML =
+        'Text and styles updated using DOM methods.';
+    }
+
+    // Change position of an element
+    function moveTitle() {
+      const title = document.getElementById('title');
+      title.style.position = 'relative';
+      title.style.left = '30px';
+      title.style.top = '10px';
+      document.getElementById('message').innerHTML =
+        'Title position changed using CSS (left/top).';
+    }
+
+    // Change image source after clicking a button
+    let imageToggle = false;
+    function changeImage() {
+      const img = document.getElementById('mainImage');
+      if (!imageToggle) {
+        img.src = 'https://via.placeholder.com/200x150/28A745/FFFFFF?text=Image+2';
+      } else {
+        img.src = 'https://via.placeholder.com/200x150/007BFF/FFFFFF?text=Image+1';
+      }
+      imageToggle = !imageToggle;
+      document.getElementById('message').innerHTML =
+        'Image source changed using DOM.';
+    }
+
+    // Add a text node and attach it to a parent node
+    function addTextNode() {
+      const parent = document.getElementById('dynamicList');
+      const newItem = document.createElement('li');
+
+      // createTextNode and appendChild
+      const textNode = document.createTextNode('New item added using createTextNode.');
+      newItem.appendChild(textNode);
+      parent.appendChild(newItem);
+
+      document.getElementById('message').innerHTML =
+        'Text node added and attached to parent node (ul).';
+    }
+
+    // Delete a node
+    function deleteLastItem() {
+      const parent = document.getElementById('dynamicList');
+      if (parent.lastElementChild) {
+        parent.removeChild(parent.lastElementChild);
+        document.getElementById('message').innerHTML = 'Last list item deleted.';
+      } else {
+        document.getElementById('message').innerHTML = 'No items left to delete.';
+      }
+    }
+
+    // ============
+    // jQuery part
+    // ============
+
+    $(document).ready(function () {
+      // Change button text using jQuery
+      $('#jqButton').on('click', function () {
+        $(this).text('Text changed using jQuery!');
+      });
+
+      // Set background-image using jQuery CSS property
+      $('#bgButton').on('click', function () {
+        $('body').css('background-image',
+          'url("https://via.placeholder.com/800x600/EEEEEE/000000?text=Background")'
+        );
+        $('body').css('background-size', 'cover');
+      });
+
+      // Access HTML form data using jQuery
+      $('#userForm').on('submit', function (event) {
+        event.preventDefault(); // prevent page reload
+        const name = $('#userName').val();
+        const email = $('#userEmail').val();
+
+        $('#formOutput').html(
+          'Form data accessed using jQuery:<br>' +
+          'Name: ' + name + '<br>' +
+          'Email: ' + email
+        );
+      });
+
+      // Add attribute using jQuery
+      $('#addAttrButton').on('click', function () {
+        $('#title').attr('title', 'This tooltip was added using jQuery attr()');
+        $('#resultBox').html('Attribute "title" added to the main heading using jQuery.');
+      });
+    });
+  </script>
+</body>
+</html>
